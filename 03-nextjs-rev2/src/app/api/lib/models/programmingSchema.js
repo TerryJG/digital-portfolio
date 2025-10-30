@@ -74,6 +74,10 @@ const ProgrammingSchema = new Schema({
     href: {
         type: String,
         required: true
+    },
+    repoHref: {
+        type: String,
+        required: true
     }
 }, {
     timestamps: true,

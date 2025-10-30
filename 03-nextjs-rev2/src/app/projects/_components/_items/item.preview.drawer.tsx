@@ -1,10 +1,12 @@
-import { motion, useMotionValue } from "motion/react";
+import { motion } from "motion/react";
 import Image from "next/image";
 import { ProjectItem } from "@/types";
 import { getIconSrc, getIconDisplayName } from "@/assets";
-import { FaCode, FaGlobe, FaCircleInfo } from "react-icons/fa6";
+import { FaCode, FaGlobe, FaCircleInfo, FaXmark, FaLink, FaGithub, FaExpand } from "react-icons/fa6";
 import { Drawer } from "vaul";
 import { DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui";
+import { useDeviceInfo } from "@/hooks/useDeviceInfo";
 
 function DrawerTitle({ item }: { item: ProjectItem }) {
   return (
@@ -25,14 +27,12 @@ function DrawerDescription({ item }: { item: ProjectItem }) {
 
 function DrawerContentType({ item }: { item: ProjectItem }) {
   const subType = ("itemType" in item ? item.itemType : "") || ("subType" in item ? String(item.subType) : "");
-  
   return (
     <div className="flex flex-wrap gap-2">
       <span className="inline-flex items-center gap-2 bg-neutral-800 px-3 md:px-4 py-1.5 md:py-2 rounded-lg text-xs md:text-sm capitalize">
         {item.contentType === "programming" && <FaCode className="size-3 md:size-4" />}
         {item.contentType}
       </span>
-      
       {subType && (
         <span className="inline-flex items-center gap-2 bg-neutral-800 px-3 md:px-4 py-1.5 md:py-2 rounded-lg text-xs md:text-sm capitalize">
           <FaGlobe className="size-3 md:size-4" />
@@ -45,7 +45,6 @@ function DrawerContentType({ item }: { item: ProjectItem }) {
 
 function DrawerTools({ item }: { item: ProjectItem }) {
   if (!item.icons || item.icons.length === 0) return null;
-  
   return (
     <div>
       <h3 className="text-xs md:text-sm font-semibold text-neutral-400 mb-2 uppercase tracking-wide">Tools</h3>
@@ -65,85 +64,117 @@ function DrawerTools({ item }: { item: ProjectItem }) {
   );
 }
 
-function DrawerLink({ item }: { item: ProjectItem }) {
-  if (!("href" in item) || !item.href) return null;
-  
+function DrawerExternalLinks({ item }: { item: ProjectItem }) {
+  if (!("href" in item)) return null;
+
+  const hasHref = item.href && item.href.trim() !== "";
+  const hasRepoHref = item.repoHref && item.repoHref.trim() !== "";
+
+  if (!hasHref && !hasRepoHref) return null;
+
+  const linkLabel = hasHref && hasRepoHref ? "Links" : "Link";
+
   return (
-    <div>
-      <h3 className="text-xs md:text-sm font-semibold text-neutral-400 mb-2 uppercase tracking-wide">Link</h3>
-      <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline break-all text-xs md:text-sm">
-        {item.href}
-      </a>
+    <div className="flex flex-col gap-1">
+      <h3 className="text-xs md:text-sm font-semibold text-neutral-400 mb-2 uppercase tracking-wide">{linkLabel}</h3>
+      {hasHref && (
+        <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 flex items-center gap-1 underline break-all text-xs md:text-sm">
+          <FaLink className="text-neutral-400" />
+          {item.href}
+        </a>
+      )}
+      {hasRepoHref && (
+        <a
+          href={item.repoHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-blue-400 hover:text-blue-300 flex items-center gap-1 underline break-all text-xs md:text-sm">
+          <FaGithub className="text-neutral-400" />
+          {item.repoHref}
+        </a>
+      )}
     </div>
   );
 }
 
-export function PreviewDrawer({ 
-  item, 
-  isOpen, 
-  onClose, 
+export function PreviewDrawer({
+  item,
+  isOpen,
+  onClose,
   isProgrammingWeb,
-  isMobile
+  onFullscreenRequest,
 }: {
   item: ProjectItem | null;
   isOpen: boolean;
   onClose: () => void;
   isProgrammingWeb?: boolean;
-  isMobile?: boolean;
+  onFullscreenRequest?: () => void;
 }) {
-  const y = useMotionValue(0);
+  const { isMobileDevice, isPortrait } = useDeviceInfo();
+
   if (!item) return null;
-  
+
+  const drawerDirection = isMobileDevice && isPortrait ? "bottom" : "right";
+  const isMobilePortrait = isMobileDevice && isPortrait;
+
   return (
-    <Drawer.Root 
-      open={isOpen} 
-      onOpenChange={onClose} 
-      direction={isMobile ? "bottom" : "right"} 
-      modal={true}
-    >
+    <Drawer.Root open={isOpen} onOpenChange={onClose} direction={drawerDirection} modal={false} dismissible={!isMobileDevice}>
       <Drawer.Portal>
-      <Drawer.Content 
-        className={`
-          fixed bg-neutral-900 text-white border-neutral-800 z-50
-          ${isMobile 
-            ? "bottom-0 left-0 right-0 rounded-t-2xl border-t" 
-            : "right-0 top-0 bottom-0 h-screen max-w-[30vw] rounded-none border-l"
-          }
-        `}
-      >
-        <DialogTitle className="hidden">Project Item Drawer</DialogTitle>
-        
-        <div className={`h-full flex-center overflow-y-auto ${isMobile ? 'px-4 pb-6' : 'p-6'}`}>
-          <motion.div 
-            initial={{ opacity: 0, [isMobile ? 'y' : 'x']: 20 }} 
-            animate={{ opacity: 1, [isMobile ? 'y' : 'x']: 0 }} 
-            transition={{ delay: 0.1 }} 
-            className="space-y-3 md:space-y-4"
-          >
-            {/* Mobile: Drag Handle */}
-            {isMobile && (
-              <div className="pt-3 pb-2">
-                <Drawer.Handle className="" />
-              </div>
-            )}
-            
-            <DrawerTitle item={item} />
-            <DrawerDescription item={item} />
-            <DrawerContentType item={item} />
-            <DrawerTools item={item} />
-            <DrawerLink item={item} />
-            
-            {isProgrammingWeb && (
-              <div className="flex items-start gap-2 bg-blue-900/30 border border-blue-700/50 rounded-lg p-3 mt-4">
-                <FaCircleInfo className="size-4 md:size-5 text-blue-400 shrink-0 mt-0.5" />
-                <p className="text-xs md:text-sm text-blue-200">
-                  To close this preview, press <kbd className="px-1.5 py-0.5 bg-neutral-800 rounded text-xs">Esc</kbd> or {isMobile ? 'swipe down' : 'drag this drawer to the right'}.
-                </p>
-              </div>
-            )}
-          </motion.div>
-        </div>
-      </Drawer.Content>
+        <Drawer.Content
+          className={`
+            fixed bg-neutral-900 text-white border-neutral-800 z-50 flex flex-col
+            ${isMobilePortrait ? "bottom-0 left-0 right-0 rounded-t-2xl border-t h-[30%]" : "right-0 top-0 bottom-0 h-screen w-[30%] rounded-none border-l"}
+          `}>
+          <DialogTitle className="hidden">Project Item Drawer</DialogTitle>
+          {/* Close button for mobile portrait - fixed at top */}
+          {isMobileDevice && (
+            <div className={`${isMobilePortrait && "pb-2"} shrink-0 px-4 pt-3 border-b border-neutral-800/50`}>
+              <Button
+                variant="outline"
+                onClick={onClose}
+                className="w-full hover:bg-red-500 text-red-400 hover:text-red-300 border-red-400/30 flex items-center justify-center gap-2 h-9">
+                <FaXmark className="size-4" />
+                Close
+              </Button>
+            </div>
+          )}
+          {/* Scrollable content */}
+          <div className={`flex-1 flex flex-col justify-center overflow-y-auto ${isMobilePortrait ? "px-4 py-3" : "px-6 py-6"}`}>
+            <motion.div
+              initial={{ opacity: 0, [isMobilePortrait ? "y" : "x"]: 20 }}
+              animate={{ opacity: 1, [isMobilePortrait ? "y" : "x"]: 0 }}
+              transition={{ delay: 0.1 }}
+              className={isMobilePortrait ? "space-y-3" : "space-y-4"}>
+              <DrawerTitle item={item} />
+              <DrawerDescription item={item} />
+              {isProgrammingWeb && isMobileDevice && (
+                <div className={`flex flex-col items-stretch gap-2 bg-blue-900/30 border border-blue-700/50 rounded-lg ${isMobilePortrait ? "p-2.5" : "p-3"}`}>
+                  <div className="flex items-start gap-2">
+                    <FaCircleInfo className={`text-blue-400 shrink-0 mt-0.5 ${isMobilePortrait ? "size-4" : "size-5"}`} />
+                    <p className={`text-blue-200 ${isMobilePortrait ? "text-xs" : "text-sm"}`}>
+                      The web preview might be too small for your screen. Tap the button below to view it in fullscreen.
+                    </p>
+                  </div>
+                  <Button onClick={onFullscreenRequest} className="w-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center gap-2">
+                    <FaExpand className="size-4" />
+                    View Fullscreen
+                  </Button>
+                </div>
+              )}
+              <DrawerContentType item={item} />
+              <DrawerTools item={item} />
+              <DrawerExternalLinks item={item} />
+              {isProgrammingWeb && !isMobileDevice && (
+                <div className={`flex items-start gap-2 bg-blue-900/30 border border-blue-700/50 rounded-lg ${isMobilePortrait ? "p-2.5" : "p-3"}`}>
+                  <FaCircleInfo className={`text-blue-400 shrink-0 mt-0.5 ${isMobilePortrait ? "size-4" : "size-5"}`} />
+                  <p className={`text-blue-200 ${isMobilePortrait ? "text-xs" : "text-sm"}`}>
+                    To close this preview, press <kbd className="px-1.5 py-0.5 bg-neutral-800 rounded text-xs">Esc</kbd>, or drag this panel to the right.
+                  </p>
+                </div>
+              )}
+            </motion.div>
+          </div>
+        </Drawer.Content>
       </Drawer.Portal>
     </Drawer.Root>
   );

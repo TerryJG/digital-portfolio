@@ -26,7 +26,7 @@ export function CategoryInfo({ category }: { category: CategoryTypes | null }) {
               height={96}
             />
             <div className="max-w-2xl">
-              <p className="text-sm text-neutral-600 leading-relaxed">
+              <p className="text-sm text-neutral-600 leading-relaxed tracking-wide">
                 {category.description}
               </p>
             </div>

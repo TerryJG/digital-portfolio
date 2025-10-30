@@ -32,12 +32,16 @@ export function ProjectGalleryItem({
   const [isVideoHovered, setIsVideoHovered] = useState(false);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
 
-  // Auto-open if this item matches the URL slug
+  // Auto-open if this item matches the URL slug - only run once when component mounts or shouldAutoOpen changes
   useEffect(() => {
     if (shouldAutoOpen && !isPreviewOpen) {
-      setIsPreviewOpen(true);
+      // Small delay to ensure smooth rendering
+      const timer = setTimeout(() => {
+        setIsPreviewOpen(true);
+      }, 100);
+      return () => clearTimeout(timer);
     }
-  }, [shouldAutoOpen]);
+  }, [shouldAutoOpen]); // Only depend on shouldAutoOpen, not isPreviewOpen
 
   const handleItemClick = (e: React.MouseEvent) => {
     e.preventDefault();

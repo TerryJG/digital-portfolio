@@ -45,6 +45,7 @@ export type VideoMediaItemTypes = BaseItemTypes & {
 
 export type ProgrammingItemTypes = BaseItemTypes & {
   href: string;
+  repoHref: string;
 };
 
 export type ProjectItem = ImageMediaItemTypes | VideoMediaItemTypes | ProgrammingItemTypes;

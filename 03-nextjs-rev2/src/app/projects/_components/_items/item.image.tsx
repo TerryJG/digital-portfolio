@@ -14,7 +14,7 @@ type ImageItemProps = {
   dimensions?: { width: number; height: number };
   onImageLoad: (itemId: string, img: HTMLImageElement) => void;
   index: number;
-  mode?: "gallery" | "preview"; // The item component have two modes, "Gallery" and "Preview", to combine both the ProjectGallery item UI and PreviewItem UI
+  mode?: "gallery" | "preview";
 };
 
 export function ImageItem({
@@ -34,24 +34,24 @@ export function ImageItem({
   };
 
   // Preview mode - full screen image
-  if (mode === "preview") {
-    return (
-      <motion.div
-        initial={{ scale: 0.95, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        exit={{ scale: 0.95, opacity: 0 }}
-        transition={{ duration: 0.3 }}
-        className="max-h-full max-w-full flex items-center justify-center"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <img
-          src={item.imgSrc}
-          alt={item.imgSrcAlt || item.title}
-          className="max-h-[60svh] lg:max-h-[70svh] xl:max-h-[80svh] max-w-full object-contain rounded-lg shadow-2xl"
-        />
-      </motion.div>
-    );
-  }
+if (mode === "preview") {
+  return (
+    <motion.div
+      initial={{ scale: 0.95, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      exit={{ scale: 0.95, opacity: 0 }}
+      transition={{ duration: 0.3 }}
+      className="w-full h-full flex items-center justify-center"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <img
+        src={item.imgSrc}
+        alt={item.imgSrcAlt || item.title}
+        className="max-h-full max-w-full object-contain rounded-lg shadow-2xl"
+      />
+    </motion.div>
+  );
+}
 
   // Gallery mode - thumbnail grid item
   return (
