@@ -108,7 +108,11 @@ export function useFetch<T>(endpoint: string, options: UseFetchOptions = {}): Us
         }
         const fetchedData = await response.json();
         setData(fetchedData);
-        saveToLocalStorage(endpoint, fetchedData);
+
+        // Only save to localStorage if not forcing endpoint-only behavior
+        if (!options.forceEndpoint) {
+          saveToLocalStorage(endpoint, fetchedData);
+        }
       } catch (err) {
         setError(err instanceof Error ? err.message : "An error occurred");
       } finally {
