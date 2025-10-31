@@ -16,7 +16,7 @@ export default function ProjectsSlugPage({ params }: { params: Promise<{ slug?: 
   const setLoaderVisible = useSetAtom(loaderVisibleAtom);
   const setLoaderText = useSetAtom(loaderTextAtom);
 
-  const { data: categoriesData, loading: categoriesLoading } = useFetch<{ categoryData: CategoryTypes[] }>("/api/categories");
+  const { data: categoriesData, loading: categoriesLoading } = useFetch<{ categoryData: CategoryTypes[] }>("/api/categories", { forceEndpoint: true });
   const categories = categoriesData?.categoryData?.filter((cat) => !cat.isArchived) || [];
 
   useEffect(() => {
