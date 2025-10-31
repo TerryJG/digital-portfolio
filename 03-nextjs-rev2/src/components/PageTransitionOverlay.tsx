@@ -20,8 +20,7 @@ import { pageTransitionVisibleAtom, pageTransitionTextAtom, pageTransitionIconsA
 
   // Update text while visible
   transition.setText('Almost ready...');
-```
- */
+```*/
 export function PageTransitionOverlay({ className, iconsClassName, lineColor }: { className?: string; iconsClassName?: string; lineColor?: string }) {
   const [isVisible] = useAtom(pageTransitionVisibleAtom);
   const [text] = useAtom(pageTransitionTextAtom);

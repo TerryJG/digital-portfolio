@@ -1,5 +1,6 @@
-"use client"
+"use client";
 import { useState, useEffect } from "react";
+import dayjs from "dayjs";
 
 type UseFetchOptions = {
   forceEndpoint?: boolean;
@@ -12,8 +13,13 @@ type UseFetchReturn<T> = {
   error: string | null;
 };
 
-const STORAGE_KEY = "api_cache";
+type CachedData<T> = {
+  data: T;
+  timestamp: string;
+};
 
+const STORAGE_KEY = "api_cache";
+const hoursBeforeDataTurnsRotten = 24;
 
 function getFromLocalStorage<T>(endpoint: string): T | null {
   try {
@@ -21,30 +27,49 @@ function getFromLocalStorage<T>(endpoint: string): T | null {
     if (!cache) return null;
 
     const parsedCache = JSON.parse(cache);
-    return parsedCache[endpoint] || null;
+    const cachedItem: CachedData<T> | undefined = parsedCache[endpoint];
+
+    if (!cachedItem) return null;
+
+    // Check if data is stale (older than 24 hours)
+    const cachedTime = dayjs(cachedItem.timestamp);
+    const now = dayjs();
+    const hoursDiff = now.diff(cachedTime, "hour");
+
+    if (hoursDiff >= hoursBeforeDataTurnsRotten) {
+      // Data is stale, remove it
+      delete parsedCache[endpoint];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(parsedCache));
+      return null;
+    }
+
+    return cachedItem.data;
   } catch {
     return null;
   }
 }
 
-
 function saveToLocalStorage<T>(endpoint: string, data: T): void {
   try {
     const cache = localStorage.getItem(STORAGE_KEY);
     const parsedCache = cache ? JSON.parse(cache) : {};
-    parsedCache[endpoint] = data;
+
+    const cachedData: CachedData<T> = {
+      data,
+      timestamp: dayjs().toISOString(),
+    };
+
+    parsedCache[endpoint] = cachedData;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(parsedCache));
   } catch (error) {
     console.error("Failed to save to localStorage:", error);
   }
 }
 
-
 export function useFetch<T>(endpoint: string, options: UseFetchOptions = {}): UseFetchReturn<T> {
   const [data, setData] = useState<T | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
 
   useEffect(() => {
     async function fetchData() {
@@ -65,7 +90,7 @@ export function useFetch<T>(endpoint: string, options: UseFetchOptions = {}): Us
         }
       }
 
-      // Check local storage first
+      // Check local storage first (will return null if stale)
       if (!options.forceEndpoint) {
         const cachedData = getFromLocalStorage<T>(endpoint);
         if (cachedData) {
@@ -93,7 +118,6 @@ export function useFetch<T>(endpoint: string, options: UseFetchOptions = {}): Us
 
     fetchData();
   }, [endpoint, options.forceEndpoint, options.forceLocalStorage]);
-
 
   return { data, loading, error };
 }

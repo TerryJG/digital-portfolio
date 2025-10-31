@@ -6,7 +6,6 @@ export function useVideoList(videos: string[], duration = 5000) {
   const [isTransitioning, setIsTransitioning] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-
   useEffect(() => {
     if (videos.length === 0) return;
 
@@ -21,8 +20,7 @@ export function useVideoList(videos: string[], duration = 5000) {
     return () => clearInterval(timer);
   }, [videos.length, duration]);
 
-  
-  useEffect(() => { // Wait for video to load before fading back in
+  useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
@@ -39,7 +37,6 @@ export function useVideoList(videos: string[], duration = 5000) {
 
   const currentVideo = videos[currentIndex];
 
-  
   return {
     currentVideo,
     isTransitioning,

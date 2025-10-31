@@ -1,13 +1,13 @@
-import { motion, AnimatePresence } from "motion/react";
-import { useEffect, useState } from "react";
-import { ProjectItem } from "@/types";
-import { PreviewDrawer } from "./_items/item.preview.drawer";
-import { VideoItem } from "./_items/item.video";
-import { ImageItem } from "./_items/item.image";
-import { ProgrammingItem } from "./_items/item.programming";
+import { useState, useEffect } from "react";
 import { useDeviceInfo } from "@/hooks/useDeviceInfo";
-import { FaXmark } from "react-icons/fa6";
+import { ProjectItem } from "@/types";
+import { ImageItem } from "./_items/item.image";
+import { VideoItem } from "./_items/item.video";
+import { ProgrammingItem } from "./_items/item.programming";
+import { PreviewDrawer } from "./_items/item.preview.drawer";
+import { motion, AnimatePresence } from "motion/react";
 import { Button } from "@/components/ui";
+import { FaXmark } from "react-icons/fa6";
 
 export function ItemPreview({ item, isOpen, onClose }: { item: ProjectItem | null; isOpen: boolean; onClose: () => void }) {
   const { isMobileDevice, isLandscape, isPortrait } = useDeviceInfo();
@@ -34,31 +34,18 @@ export function ItemPreview({ item, isOpen, onClose }: { item: ProjectItem | nul
     };
   }, [isOpen, isFullscreen, onClose, isMobileDevice]);
 
-  // Reset fullscreen when preview closes
+  
   useEffect(() => {
     if (!isOpen) {
-      setIsFullscreen(false);
+      setIsFullscreen(false); // Reset fullscreen when preview closes
     }
   }, [isOpen]);
-
-  if (!item) return null;
 
   const handleOverlayClick = () => {
     if (!isProgrammingWeb && !isFullscreen) onClose();
   };
-
-  const handleMediaClick = (e: React.MouseEvent) => {
-    if (!isProgrammingWeb && !isFullscreen) onClose();
-    e.stopPropagation();
-  };
-
-  const handleFullscreenRequest = () => {
-    setIsFullscreen(true);
-  };
-
-  const handleFullscreenClose = () => {
-    setIsFullscreen(false);
-  };
+  
+  if (!item) return null;
 
   return (
     <>
@@ -72,7 +59,6 @@ export function ItemPreview({ item, isOpen, onClose }: { item: ProjectItem | nul
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
               className="fixed inset-0 z-30 bg-black/80 backdrop-blur-sm"
-              onClick={handleOverlayClick}
             />
 
             {/* Desktop Layout */}
@@ -82,10 +68,8 @@ export function ItemPreview({ item, isOpen, onClose }: { item: ProjectItem | nul
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.3 }}
-                className="fixed inset-0 z-30 flex items-center w-[70%] justify-start pointer-events-auto"
-                onClick={handleMediaClick}
-              >
-                <div className="p-10 w-full h-full flex items-center justify-center">
+                className="fixed inset-0 z-30 flex items-center w-[70%] justify-start pointer-events-auto">
+                <div className="p-10 w-full h-full flex items-center justify-center" onClick={handleOverlayClick}>
                   {item.contentType === "video" && (
                     <VideoItem
                       item={item}
@@ -105,17 +89,15 @@ export function ItemPreview({ item, isOpen, onClose }: { item: ProjectItem | nul
               </motion.div>
             )}
 
-            {/* Mobile Layout - takes 70% of screen height, drawer gets 30% */}
+            {/* Mobile Layout */}
             {isMobileDevice && isPortrait && !isFullscreen && (
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.3 }}
-                className="fixed top-0 left-0 right-0 z-30 flex items-center justify-center h-[70%] pointer-events-auto"
-                onClick={handleMediaClick}
-              >
-                <div className="p-4 w-full h-full flex items-center justify-center overflow-hidden">
+                className="fixed top-0 left-0 right-0 z-30 flex items-center justify-center h-[70%] pointer-events-auto">
+                <div className="p-4 w-full h-full flex items-center justify-center overflow-hidden" onClick={handleOverlayClick}>
                   {item.contentType === "video" && (
                     <VideoItem
                       item={item}
@@ -135,9 +117,10 @@ export function ItemPreview({ item, isOpen, onClose }: { item: ProjectItem | nul
               </motion.div>
             )}
 
-            {/* Fullscreen iframe overlay for mobile */}
+            {/* Fullscreen iframe overlay for mobile view */}
             {isMobileDevice && isFullscreen && isProgrammingWeb && "href" in item && item.href && (
               <motion.div initial={{ opacity: 1 }} animate={{ opacity: 1 }} className="fixed inset-0 z-50 bg-black flex flex-col" onClick={(e) => e.stopPropagation()}>
+                
                 {/* Close button bar */}
                 <div className="shrink-0 p-2 bg-neutral-900 border-b border-neutral-800 flex items-center justify-between">
                   <div className="text-white flex-1 flex flex-col">
@@ -147,13 +130,16 @@ export function ItemPreview({ item, isOpen, onClose }: { item: ProjectItem | nul
                     </a>
                   </div>
                   <Button
-                    onClick={handleFullscreenClose}
+                    onClick={() => {
+                      setIsFullscreen(false);
+                    }}
                     variant="outline"
                     className="ml-2 hover:bg-red-500 text-red-400 hover:text-red-300 border-red-400/30 flex items-center gap-2">
                     <FaXmark className="size-4" />
                     Exit
                   </Button>
                 </div>
+                
                 {/* Fullscreen iframe */}
                 <div className="flex-1 w-full bg-white">
                   <iframe src={item.href} className="h-full w-full" title={item.title} sandbox="allow-scripts allow-same-origin allow-forms" />
@@ -163,8 +149,19 @@ export function ItemPreview({ item, isOpen, onClose }: { item: ProjectItem | nul
           </>
         )}
       </AnimatePresence>
-      {/* Drawer - hidden when in fullscreen mode */}
-      {!isFullscreen && <PreviewDrawer item={item} isOpen={isOpen} onClose={onClose} isProgrammingWeb={isProgrammingWeb} onFullscreenRequest={handleFullscreenRequest} />}
+      
+      {/* Drawer */}
+      {!isFullscreen && (
+        <PreviewDrawer
+          item={item}
+          isOpen={isOpen}
+          onClose={onClose}
+          isProgrammingWeb={isProgrammingWeb}
+          onFullscreenRequest={() => {
+            setIsFullscreen(true);
+          }}
+        />
+      )}
     </>
   );
 }

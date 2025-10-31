@@ -48,4 +48,4 @@ export type ProgrammingItemTypes = BaseItemTypes & {
   repoHref: string;
 };
 
-export type ProjectItem = ImageMediaItemTypes | VideoMediaItemTypes | ProgrammingItemTypes;
+export type ProjectItem = ImageMediaItemTypes & VideoMediaItemTypes & ProgrammingItemTypes;

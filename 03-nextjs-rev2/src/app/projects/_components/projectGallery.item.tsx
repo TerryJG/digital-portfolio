@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
 import { useAtomValue } from "jotai";
 import { activeCategoryAtom } from "../atoms";
 import { ProjectItem as ProjectItemType } from "@/types";
@@ -27,26 +26,25 @@ export function ProjectGalleryItem({
   index,
   shouldAutoOpen = false 
 }: ProjectGalleryItemProps) {
-  const router = useRouter();
   const activeCategory = useAtomValue(activeCategoryAtom);
   const [isVideoHovered, setIsVideoHovered] = useState(false);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
 
-  // Auto-open if this item matches the URL slug - only run once when component mounts or shouldAutoOpen changes
+  // Whenever the user uses a direct link to a url slug item
+  // (/projects/portfolio/programming--digital-portfolio-html), auto open the itemPreview 
   useEffect(() => {
     if (shouldAutoOpen && !isPreviewOpen) {
-      // Small delay to ensure smooth rendering
       const timer = setTimeout(() => {
         setIsPreviewOpen(true);
-      }, 100);
+      }, 100); // For smoothness
       return () => clearTimeout(timer);
     }
-  }, [shouldAutoOpen]); // Only depend on shouldAutoOpen, not isPreviewOpen
+  }, [shouldAutoOpen]);
 
   const handleItemClick = (e: React.MouseEvent) => {
     e.preventDefault();
     
-    // Update URL without triggering navigation
+    // Update url without triggering next's rerendering
     const category = activeCategory === "*" ? item.category : activeCategory;
     const newUrl = `/projects/${category}/${item.dataFancybox}`;
     window.history.pushState({}, "", newUrl);
@@ -57,7 +55,7 @@ export function ProjectGalleryItem({
   const handlePreviewClose = () => {
     setIsPreviewOpen(false);
     
-    // Reset URL to category view without triggering navigation
+    // Reset url to category view without triggering next's rerendering
     const category = activeCategory === "*" ? item.category : activeCategory;
     const resetUrl = activeCategory === "*" ? "/projects" : `/projects/${category}`;
     window.history.pushState({}, "", resetUrl);

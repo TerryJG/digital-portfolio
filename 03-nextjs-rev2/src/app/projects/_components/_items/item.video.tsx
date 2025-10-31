@@ -21,18 +21,7 @@ type VideoItemProps = {
   mode?: "gallery" | "preview"; // The item component have two modes, "Gallery" and "Preview", to combine both the ProjectGallery item UI and PreviewItem UI
 };
 
-export function VideoItem({
-  item,
-  itemId,
-  isVisible,
-  dimensions,
-  isVideoHovered,
-  onImageLoad,
-  onMouseEnter,
-  onMouseLeave,
-  index,
-  mode = "gallery",
-}: VideoItemProps) {
+export function VideoItem({ item, itemId, isVisible, dimensions, isVideoHovered, onImageLoad, onMouseEnter, onMouseLeave, index, mode = "gallery" }: VideoItemProps) {
   const activeCategory = useAtomValue(activeCategoryAtom);
   const videoRef = useRef<HTMLVideoElement>(null);
   const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -87,7 +76,7 @@ export function VideoItem({
     return `/projects/${category}/${item.dataFancybox}`;
   };
 
-  // Preview mode - full screen video player
+  // Preview mode: Fullscreen video player
   if (mode === "preview") {
     if (!("videoSrc" in item) || !item.videoSrc) {
       return (
@@ -97,21 +86,14 @@ export function VideoItem({
           exit={{ scale: 0.95, opacity: 0 }}
           transition={{ duration: 0.3 }}
           className="max-h-full max-w-full flex items-center justify-center"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <img
-            src={item.imgSrc}
-            alt={item.imgSrcAlt || item.title}
-            className="max-h-[80vh] max-w-full object-contain rounded-lg shadow-2xl"
-          />
+          onClick={(e) => e.stopPropagation()}>
+          <img src={item.imgSrc} alt={item.imgSrcAlt || item.title} className="max-h-[80vh] max-w-full object-contain rounded-lg shadow-2xl" />
         </motion.div>
       );
     }
 
     const isYouTube = item.videoSrc.includes("youtube.com") || item.videoSrc.includes("youtu.be");
-    const embedUrl = isYouTube
-      ? item.videoSrc.replace("watch?v=", "embed/").replace("youtu.be/", "youtube.com/embed/")
-      : item.videoSrc;
+    const embedUrl = isYouTube ? item.videoSrc.replace("watch?v=", "embed/").replace("youtu.be/", "youtube.com/embed/") : item.videoSrc;
 
     return (
       <motion.div
@@ -120,8 +102,7 @@ export function VideoItem({
         exit={{ scale: 0.95, opacity: 0 }}
         transition={{ duration: 0.3 }}
         className="w-full h-full flex items-center justify-center"
-        onClick={(e) => e.stopPropagation()}
-      >
+        onClick={(e) => e.stopPropagation()}>
         {isYouTube ? (
           <iframe
             src={embedUrl}
@@ -131,20 +112,13 @@ export function VideoItem({
             allowFullScreen
           />
         ) : (
-          <video
-            ref={videoRef}
-            src={item.videoSrc}
-            controls
-            className="max-h-[80vh] max-w-full rounded-lg shadow-2xl"
-            autoPlay
-            loop
-          />
+          <video ref={videoRef} src={item.videoSrc} controls className="max-h-[80vh] max-w-full rounded-lg shadow-2xl" autoPlay loop />
         )}
       </motion.div>
     );
   }
 
-  // Gallery mode - thumbnail grid item
+  // Gallery mode: Thumbnail project item with video preview
   return (
     <motion.a
       initial={{ opacity: 0, y: 20 }}
@@ -156,15 +130,8 @@ export function VideoItem({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       data-category={item.category}
-      data-content-type="video"
-    >
-      <img
-        id={itemId}
-        className="hidden"
-        src={item.imgSrc}
-        alt={item.imgSrcAlt || item.title}
-        onLoad={(e) => onImageLoad(itemId, e.target as HTMLImageElement)}
-      />
+      data-content-type="video">
+      <img id={itemId} className="hidden" src={item.imgSrc} alt={item.imgSrcAlt || item.title} onLoad={(e) => onImageLoad(itemId, e.target as HTMLImageElement)} />
 
       <AnimatePresence>
         {!isVisible && (
@@ -174,8 +141,7 @@ export function VideoItem({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5 }}
-            className="absolute inset-0 aspect-video h-full w-full"
-          >
+            className="absolute inset-0 aspect-video h-full w-full">
             <Skeleton className="h-full w-full" />
           </motion.div>
         )}
@@ -213,8 +179,7 @@ export function VideoItem({
           initial={{ opacity: 0 }}
           animate={{ opacity: isVisible ? 1 : 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="top-row flex items-center gap-1 self-end rounded-bl-lg bg-neutral-800/80 p-2 text-white"
-        >
+          className="top-row flex items-center gap-1 self-end rounded-bl-lg bg-neutral-800/80 p-2 text-white">
           <span className="project-item-contentType flex">
             <FaPlay className="size-4" />
           </span>
@@ -224,9 +189,7 @@ export function VideoItem({
               <span className="project-item-icons flex gap-1">
                 {item.icons.map((icon, index) => {
                   const iconSrc = getIconSrc(icon);
-                  return iconSrc ? (
-                    <Image key={index} src={iconSrc} alt={icon} width={16} height={16} className="h-4 w-4" />
-                  ) : null;
+                  return iconSrc ? <Image key={index} src={iconSrc} alt={icon} width={16} height={16} className="h-4 w-4" /> : null;
                 })}
               </span>
             </>

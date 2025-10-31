@@ -5,17 +5,17 @@ import { loaderVisibleAtom } from "@/components/ui/Loader";
 import { ProjectItem } from "@/types";
 import { useFetch } from "@/hooks/useFetch";
 
-interface ItemDimensions {
+type ItemDimensions = {
   width: number;
   height: number;
-}
+};
 
 export function useProjectGallery(category: string) {
   const [visibleItems, setVisibleItems] = useState<Set<string>>(new Set());
   const [itemDimensions, setItemDimensions] = useState<Record<string, ItemDimensions>>({});
   const [hoveredVideo, setHoveredVideo] = useState<string | null>(null);
   const [columnCount, setColumnCount] = useState(4);
-  
+
   const setProjectsLoading = useSetAtom(projectsLoadingAtom);
   const setLoaderVisible = useSetAtom(loaderVisibleAtom);
 
@@ -39,10 +39,8 @@ export function useProjectGallery(category: string) {
     setVisibleItems(new Set());
   }, [category]);
 
-  // Determine if it's a contentType filter or category slug
-  const isContentType = ['video', 'image', 'programming'].includes(category);
-  
-  // Fetch data
+  const isContentType = ["video", "image", "programming"].includes(category);
+
   const itemsEndpoint = useMemo(() => {
     if (category === "*") {
       return "/api/items";
@@ -55,10 +53,7 @@ export function useProjectGallery(category: string) {
 
   const { data: itemsData, loading: itemsLoading } = useFetch<{ contentData: ProjectItem[] }>(itemsEndpoint);
 
-  const allItems = useMemo(
-    () => itemsData?.contentData || [],
-    [itemsData]
-  );
+  const allItems = useMemo(() => itemsData?.contentData || [], [itemsData]);
 
   // Update loading state when data is ready
   useEffect(() => {
@@ -68,7 +63,6 @@ export function useProjectGallery(category: string) {
     }
   }, [itemsLoading, itemsData, setProjectsLoading, setLoaderVisible]);
 
-  // Masonry layout calculation
   const columns = useMemo(() => {
     const cols: ProjectItem[][] = Array.from({ length: columnCount }, () => []);
     const colHeights = Array(columnCount).fill(0);

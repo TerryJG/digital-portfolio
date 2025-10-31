@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
-import { motion, AnimatePresence } from "motion/react";
 import { CategoryTypes } from "@/types";
+import { motion, AnimatePresence } from "motion/react";
 
 export function CategoryInfo({ category }: { category: CategoryTypes | null }) {
   return (
@@ -13,8 +13,7 @@ export function CategoryInfo({ category }: { category: CategoryTypes | null }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.3 }}
-          className="w-full mb-8"
-        >
+          className="w-full mb-8">
           <div className="flex flex-col items-center gap-4 text-center">
             <Image
               draggable={false}
@@ -26,9 +25,7 @@ export function CategoryInfo({ category }: { category: CategoryTypes | null }) {
               height={96}
             />
             <div className="max-w-2xl">
-              <p className="text-sm text-neutral-600 leading-relaxed tracking-wide">
-                {category.description}
-              </p>
+              <p className="text-sm text-neutral-600 leading-relaxed tracking-wide">{category.description}</p>
             </div>
           </div>
         </motion.div>

@@ -5,7 +5,6 @@ import { activeCategoryAtom, activeCategoryDataAtom, projectsLoadingAtom, active
 import { ProjectGalleryItem } from "./projectGallery.item";
 import { useProjectGallery } from "@/hooks/useProjectGallery";
 import { CategoryInfo } from "./projectGallery.categoryInfo";
-import { ProjectGalleryBackgroundGradient } from "./projectGallery.backgroundGradient";
 
 export function ProjectGalleryGrid() {
   const activeCategory = useAtomValue(activeCategoryAtom);
@@ -15,11 +14,10 @@ export function ProjectGalleryGrid() {
 
   const { visibleItems, itemDimensions, columns, allItems, isLoading, handleImageLoad, handleVideoHover } = useProjectGallery(activeCategory);
 
-  // Show loading state during transitions or initial load
   if (isLoading || isTransitioning) {
     return (
       <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex h-full w-full items-center justify-center">
-        <p className="text-neutral-500">Loading...</p>
+        <p className="text-neutral-400 italic">Loading...</p>
       </motion.section>
     );
   }

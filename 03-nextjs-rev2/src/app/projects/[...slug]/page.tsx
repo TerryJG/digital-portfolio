@@ -1,17 +1,13 @@
 "use client";
-import { ProjectGalleryGrid } from "../_components/projectGallery.grid";
 import { use, useEffect } from "react";
 import { useSetAtom } from "jotai";
+import { useFetch } from "@/hooks/useFetch";
+import { ProjectGalleryGrid } from "../_components/projectGallery.grid";
 import { activeCategoryAtom, activeItemAtom, activeCategoryDataAtom, projectsLoadingAtom } from "../atoms";
 import { loaderVisibleAtom, loaderTextAtom } from "@/components/ui/Loader";
-import { useFetch } from "@/hooks/useFetch";
 import { CategoryTypes } from "@/types";
 
-export default function ProjectsSlugPage({ 
-  params 
-}: { 
-  params: Promise<{ slug?: string[] }> 
-}) {
+export default function ProjectsSlugPage({ params }: { params: Promise<{ slug?: string[] }> }) {
   const { slug } = use(params);
   const setActiveCategory = useSetAtom(activeCategoryAtom);
   const setActiveItem = useSetAtom(activeItemAtom);
@@ -31,41 +27,39 @@ export default function ProjectsSlugPage({
 
     // Only show loader and set loading state when changing categories (not items)
     const currentCategory = category;
-    const previousCategory = document.documentElement.getAttribute('data-current-category');
-    
+    const previousCategory = document.documentElement.getAttribute("data-current-category");
+
     if (previousCategory !== currentCategory) {
       setProjectsLoading(true);
       setLoaderVisible(true);
       setLoaderText("Loading projects...");
-      document.documentElement.setAttribute('data-current-category', currentCategory);
+      document.documentElement.setAttribute("data-current-category", currentCategory);
     }
 
     setActiveCategory(category);
     setActiveItem(item);
 
-    // Simplified logic: Only set category data for custom categories
     const isCustomCategory = !["video", "image", "programming", "*"].includes(category);
     const categoryData = isCustomCategory ? categories.find((cat) => cat.slug === category) : null;
-    
+
     setActiveCategoryData(categoryData || null);
 
-    // Set appropriate loader text
+    // Set loader text
     if (previousCategory !== currentCategory) {
       const categoryLabels: { [key: string]: string } = {
         "*": "All",
-        "video": "Video Editing items...", 
+        "video": "Video Editing items...",
         "image": "Graphic Design items...",
-        "programming": "Programming items..."
+        "programming": "Programming items...",
       };
-      
+
       const categoryLabel = categoryLabels[category] || categoryData?.title || category;
       setLoaderText(`Loading ${categoryLabel} projects...`);
 
-      // Small delay to ensure smooth transition
       const timer = setTimeout(() => {
         setProjectsLoading(false);
         setLoaderVisible(false);
-      }, 100);
+      }, 100); // for smooth transition
 
       return () => clearTimeout(timer);
     }
