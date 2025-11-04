@@ -55,7 +55,11 @@ export function ProjectGalleryNavBar() {
       {/* Content Type Buttons */}
       <div className="flex w-full flex-wrap justify-center gap-2">
         {contentTypeButtons.map((btn) => (
-          <Button key={btn.slug} variant={activeCategory === btn.slug ? "default" : "outline"} onClick={() => handleCategoryChange(btn.slug)} className="flex-1 min-w-fit">
+          <Button
+            key={btn.slug}
+            className="flex-1 min-w-fit active:bg-neutral-100!"
+            variant={activeCategory === btn.slug ? "default" : "outline"}
+            onClick={() => handleCategoryChange(btn.slug)}>
             {btn.icon}
             {btn.label}
           </Button>

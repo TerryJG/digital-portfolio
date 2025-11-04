@@ -7,20 +7,21 @@ import { NavButton } from "@/components/ui/NavButton";
 import { DayIndicator, Clock, Location, Weather, VideoPlayer } from "@/components";
 import { externalLinks } from "@/constants/AppInfo";
 import { usePageTransition } from "@/hooks/usePageTransition";
+import { FaCode, FaFile, FaImage, FaPlay } from "react-icons/fa6";
 
 const ProfileImage = () => {
   return (
-    <div className="mb-4 flex justify-center md:mb-6">
+    <section id="profile-img" className="mb-4 flex justify-center md:mb-6">
       <div className="h-24 w-24 rounded-full bg-linear-to-br from-neutral-100 to-neutral-300 p-0.5 md:h-32 md:w-32">
         <Image src={profileImage} width={128} height={128} alt="Terrance Gibson" className="h-full w-full rounded-full object-cover" />
       </div>
-    </div>
+    </section>
   );
 };
 
 const NameAddress = () => {
   return (
-    <section className="mb-4 flex flex-col text-center md:mb-6">
+    <section id="name-and-address" className="mb-4 flex flex-col text-center md:mb-6">
       <h1 className="text-2xl font-light text-neutral-100 md:text-4xl">
         <span className="font-semibold">Terrance</span> Gibson
       </h1>
@@ -37,16 +38,16 @@ const NameAddress = () => {
 };
 
 const SkillsOverview = () => (
-  <div className="mb-4 text-center text-sm text-neutral-300 md:mb-6 [&_p]:leading-5 md:[&_p]:leading-6">
+  <section id="skills-overview" className="mb-4 text-center text-sm text-neutral-300 md:mb-6 [&_p]:leading-5 md:[&_p]:leading-6">
     <p className="mb-2 md:mb-3">
       Experienced in using Adobe Creative Suite including: <Icon icon="adobePremiere" alt="Adobe Premiere Pro" /> Adobe Premiere Pro,{" "}
       <Icon icon="adobeAfterEffects" alt="Adobe After Effects" /> Adobe After Effects, and <Icon icon="adobePhotoshop" alt="Adobe Photoshop" /> Adobe Photoshop.
     </p>
     <p>
-      Proficient hands-on experience with <Icon icon="windows" alt="Windows" twSize="w-4 h-4" /> Windows and <Icon icon="linux" alt="Linux" twSize="w-4 h-4" /> Linux, with technical knowledge of web technologies
-      such as{" "}
+      Proficient hands-on experience with <Icon icon="windows" alt="Windows" twSize="w-4 h-4" /> Windows and <Icon icon="linux" alt="Linux" twSize="w-4 h-4" /> Linux, with
+      technical knowledge of web technologies such as{" "}
       <span className="dark:hidden">
-        <Icon icon="html" alt="HTML"  />
+        <Icon icon="html" alt="HTML" />
       </span>
       <span className="hidden dark:inline">
         <Icon icon="htmlDark" alt="HTML" />
@@ -60,32 +61,58 @@ const SkillsOverview = () => (
       </span>{" "}
       CSS, <Icon icon="javascript" alt="Javascript" twSize="w-4 h-4" /> Javascript, and <Icon icon="react" alt="React" twSize="w-4 h-4" /> React.
     </p>
-  </div>
+  </section>
 );
 
 const NavButtons = () => {
   const pageTransition = usePageTransition();
 
-  const handleProjectsClick = () => {
-    pageTransition.show("");
-  };
-
   return (
-    <div className="mb-4 text-sm text-neutral-300 md:mb-6">
+    <section id="navigation" className="mb-4 text-sm text-neutral-300 md:mb-6">
       <p className="mb-3 text-center leading-relaxed md:mb-4">My work focuses on creating unique digital experiences for clients using creative and technical software.</p>
       <div className="flex flex-wrap justify-center gap-2">
-        <Link href="/projects" onClick={handleProjectsClick}>
+        <Link
+          href="/projects"
+          onClick={() => {
+            pageTransition.show(
+              "Projects",
+              <>
+                <FaPlay />
+                <FaImage />
+                <FaCode />
+              </>,
+              "bg-amber-400"
+            );
+          }}>
           <NavButton color="amber">Browse Projects</NavButton>
         </Link>
-        {/* <NavButton color="sky">View Resume</NavButton>
-        <NavButton color="emerald">Contact</NavButton> */}
+        <Link
+          href="/resume"
+          onClick={() => {
+            pageTransition.show(
+              "Resume",
+              <>
+                <FaFile />
+              </>,
+              "bg-sky-400"
+            );
+          }}>
+          <NavButton color="sky">View Resume</NavButton>
+        </Link>
+        <Link
+          href="/contact"
+          onClick={() => {
+            pageTransition.show("Contact", undefined, "bg-emerald-400");
+          }}>
+          <NavButton color="emerald">Contact</NavButton>
+        </Link>
       </div>
-    </div>
+    </section>
   );
 };
 
 const ExternalLinks = () => (
-  <div className="border-t border-neutral-700 pt-3 md:pt-4">
+  <section id="external-links" className="border-t border-neutral-700 pt-3 md:pt-4">
     <div className="flex justify-center gap-4 md:gap-6">
       <Link href={externalLinks.github} target="_blank" className="text-xs text-neutral-400 transition-all duration-200 hover:text-slate-300 md:text-sm">
         GitHub
@@ -100,26 +127,30 @@ const ExternalLinks = () => (
         Instagram
       </Link>
     </div>
-  </div>
+  </section>
 );
 
 export default function LandingPage() {
   return (
-    <main className="font-primary flex h-dvh w-screen flex-col items-center justify-center gap-2 overflow-hidden p-4 md:p-6">
-      <aside className="flex flex-wrap items-center gap-2 text-xs text-neutral-400">
+    <main id="landing-page" className="font-primary relative flex h-dvh w-screen flex-col items-center justify-center gap-2 overflow-hidden p-4 md:p-6">
+      {/* Background layer */}
+      <div className="fixed inset-0 -z-10 bg-neutral-800" />
+      {/* Video player */}
+      <VideoPlayer className="opacity-10" />
+
+      <aside id="landing-page--utils" className="flex flex-wrap items-center gap-2 text-xs text-neutral-400 relative z-10">
         <DayIndicator />
         <Clock />
         <Location />
         <Weather />
       </aside>
-      <div className="w-full max-w-md rounded-2xl bg-neutral-900/50 p-6 shadow-2xl backdrop-blur-lg md:max-w-[70%] md:p-8">
+      <section id="landing-page--content-container" className="w-full max-w-md rounded-2xl bg-neutral-900/50 p-6 shadow-2xl backdrop-blur-lg md:max-w-[70%] md:p-8 relative z-10">
         <ProfileImage />
         <NameAddress />
         <SkillsOverview />
         <NavButtons />
         <ExternalLinks />
-      </div>
-      <VideoPlayer className="opacity-10" />
+      </section>
     </main>
   );
 }

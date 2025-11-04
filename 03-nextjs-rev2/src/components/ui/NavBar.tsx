@@ -12,7 +12,7 @@ type NavBarProps = {
 export function NavBar({ title, icons = [], borderColor = "#f59e0b", textColor = "#ffffff", children }: NavBarProps) {
   return (
     <nav
-      className="flex-center h-fit w-full flex-col gap-3 border-b-4 bg-neutral-900/95 py-4 transition-colors duration-300"
+      className="flex-center h-fit w-full flex-col gap-3 border-b-4 bg-neutral-900/90 pt-4 pb-2 transition-colors duration-300"
       style={{
         borderBottomColor: borderColor,
         color: textColor,

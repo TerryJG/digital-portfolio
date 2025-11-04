@@ -1,5 +1,4 @@
 import { type Metadata } from "next";
-import Script from "next/script";
 import { Inter, DM_Serif_Text } from "next/font/google";
 import { Provider } from "jotai";
 import faviconLight from "./favicon-light.webp";
@@ -48,7 +47,7 @@ export default function RootLayout({
       <head>
         <script crossOrigin="anonymous" src="//unpkg.com/react-scan/dist/auto.global.js" />
       </head>
-      <body className={`${primaryFont.variable} ${dmSerifText.variable} bg-neutral-800 antialiased`}>
+      <body className={`${primaryFont.variable} ${dmSerifText.variable} bg-neutral-100 antialiased`}>
         <Provider>
           {children}
           <PageTransitionOverlay />

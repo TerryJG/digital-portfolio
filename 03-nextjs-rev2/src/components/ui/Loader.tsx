@@ -20,6 +20,7 @@ export default function Loader({
   textClassName?: string;
   text?: string | React.ReactNode;
   children?: React.ReactNode;
+  /** This will ignore Jotai state and will always be mounted and visible. Use Tailwind to control visibility state. */
   ignoreJotai?: boolean;
 }) {
   const [globalIsVisible] = useAtom(loaderVisibleAtom);
@@ -30,16 +31,20 @@ export default function Loader({
 
   return (
     <AnimatePresence>
-      <motion.aside className="absolute bottom-5 left-5 z-100">
+      <motion.aside className="absolute bottom-5 left-5 z-999 select-none">
         {isVisible && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className={`${className} flex items-center gap-2`}>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className={`${className} bg-neutral-900/50 backdrop-blur-md p-2 rounded-md flex items-center gap-2`}>
             <div
               style={{
                 ...spinnerStyles,
                 animationDuration: `0.4s`,
               }}
-              className={`${spinnerClassName} ${!spinnerClassName && !spinnerStyles ? "border-neutral-400" : ""} h-6 w-6 animate-spin rounded-full border-b-2`}
-            ></div>
+              className={`${spinnerClassName} ${!spinnerClassName && !spinnerStyles ? "border-neutral-400" : ""} h-6 w-6 animate-spin rounded-full border-b-2`}></div>
             <p className={`${textClassName ? textClassName : "text-neutral-500"} text-center italic`}>{displayText}</p>
             {children}
           </motion.div>
