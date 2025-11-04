@@ -86,7 +86,7 @@ const NavButtons = () => {
           }}>
           <NavButton color="amber">Browse Projects</NavButton>
         </Link>
-        <Link
+        {/* <Link
           href="/resume"
           onClick={() => {
             pageTransition.show(
@@ -105,7 +105,7 @@ const NavButtons = () => {
             pageTransition.show("Contact", undefined, "bg-emerald-400");
           }}>
           <NavButton color="emerald">Contact</NavButton>
-        </Link>
+        </Link> */}
       </div>
     </section>
   );
