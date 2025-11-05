@@ -1,4 +1,4 @@
-export default function Error404Resume() {
+export default function NotFound() {
   return (
     <main>
       404 for Resume

@@ -23,14 +23,13 @@ const NameAddress = () => {
   return (
     <section id="name-and-address" className="mb-4 flex flex-col text-center md:mb-6">
       <h1 className="text-2xl font-light text-neutral-100 md:text-4xl">
-        <span className="font-semibold">Terrance</span> Gibson
+        <span className="font-semibold"></span> Gibson
       </h1>
       <section className="mt-1 text-sm text-neutral-300 md:mt-2 md:text-base">
         <p>Video Editor. Graphic Designer. Web Developer.</p>
       </section>
       <address className="text-sm text-neutral-400 not-italic md:mt-2">
-        <a href="mailto:gibson.terrance.bs@gmail.com" className="link-underline md:link">
-          gibson.terrance.bs@gmail.com
+        <a href="" className="link-underline md:link">
         </a>
       </address>
     </section>
