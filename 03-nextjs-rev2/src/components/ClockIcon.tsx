@@ -1,23 +1,10 @@
 import dayjs from "dayjs";
 
-import { 
-  LuClock1, 
-  LuClock2, 
-  LuClock3, 
-  LuClock4, 
-  LuClock5, 
-  LuClock6, 
-  LuClock7, 
-  LuClock8, 
-  LuClock9, 
-  LuClock10, 
-  LuClock11, 
-  LuClock12 
-} from "react-icons/lu";
+import { LuClock1, LuClock2, LuClock3, LuClock4, LuClock5, LuClock6, LuClock7, LuClock8, LuClock9, LuClock10, LuClock11, LuClock12 } from "react-icons/lu";
 
 export function DynamicClockIcon({ time }: { time: dayjs.Dayjs }) {
   const hour = time.hour() % 12 || 12;
-  
+
   const clockIcons = {
     1: LuClock1,
     2: LuClock2,
@@ -32,7 +19,7 @@ export function DynamicClockIcon({ time }: { time: dayjs.Dayjs }) {
     11: LuClock11,
     12: LuClock12,
   };
-  
+
   const ClockIcon = clockIcons[hour as keyof typeof clockIcons];
   return <ClockIcon className="align-middle" />;
 }

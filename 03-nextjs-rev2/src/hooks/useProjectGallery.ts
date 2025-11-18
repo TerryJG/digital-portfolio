@@ -53,10 +53,7 @@ export function useProjectGallery(category: string) {
 
   const { data: itemsData, loading: itemsLoading } = useFetch<{
     contentData: ProjectItem[];
-  }>(
-    itemsEndpoint,
-    { forceEndpoint: true }
-  );
+  }>(itemsEndpoint, { forceEndpoint: true });
   const allItems = useMemo(() => itemsData?.contentData || [], [itemsData]);
 
   // Update loading state when data is ready

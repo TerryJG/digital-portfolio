@@ -38,8 +38,9 @@ export function ProgrammingItem({ item, itemId, isVisible, dimensions, onImageLo
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.95, opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="w-full h-full rounded-lg overflow-hidden bg-white shadow-2xl"
-          onClick={(e) => e.stopPropagation()}>
+          className="h-full w-full overflow-hidden rounded-lg bg-white shadow-2xl"
+          onClick={(e) => e.stopPropagation()}
+        >
           <iframe src={item.href} className="h-full w-full" title={item.title} sandbox="allow-scripts allow-same-origin allow-forms" />
         </motion.div>
       );
@@ -60,9 +61,10 @@ export function ProgrammingItem({ item, itemId, isVisible, dimensions, onImageLo
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.95, opacity: 0 }}
         transition={{ duration: 0.3 }}
-        className="max-h-full max-w-full flex items-center justify-center"
-        onClick={(e) => e.stopPropagation()}>
-        <img src={item.imgSrc} alt={item.imgSrcAlt || item.title} className="max-h-[80vh] max-w-full object-contain rounded-lg shadow-2xl" />
+        className="flex max-h-full max-w-full items-center justify-center"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <img src={item.imgSrc} alt={item.imgSrcAlt || item.title} className="max-h-[80vh] max-w-full rounded-lg object-contain shadow-2xl" />
       </motion.div>
     );
   }
@@ -77,7 +79,8 @@ export function ProgrammingItem({ item, itemId, isVisible, dimensions, onImageLo
       className="project-item programming-item relative mb-4 cursor-pointer break-inside-avoid overflow-hidden rounded-lg"
       style={{ aspectRatio: dimensions ? `${dimensions.width}/${dimensions.height}` : "auto" }}
       data-category={item.category}
-      data-content-type="programming">
+      data-content-type="programming"
+    >
       <img id={itemId} className="hidden" src={item.imgSrc} alt={item.imgSrcAlt || item.title} onLoad={(e) => onImageLoad(itemId, e.target as HTMLImageElement)} />
 
       <AnimatePresence>
@@ -88,7 +91,8 @@ export function ProgrammingItem({ item, itemId, isVisible, dimensions, onImageLo
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5 }}
-            className="absolute inset-0 h-full w-full">
+            className="absolute inset-0 h-full w-full"
+          >
             <Skeleton className="h-full w-full" />
           </motion.div>
         )}
@@ -111,7 +115,8 @@ export function ProgrammingItem({ item, itemId, isVisible, dimensions, onImageLo
           initial={{ opacity: 0 }}
           animate={{ opacity: isVisible ? 1 : 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="top-row flex items-center gap-1 self-end rounded-bl-lg bg-neutral-800/80 p-2 text-white">
+          className="top-row flex items-center gap-1 self-end rounded-bl-lg bg-neutral-800/80 p-2 text-white"
+        >
           <span className="project-item-contentType flex">
             <FaCode className="size-4" />
           </span>

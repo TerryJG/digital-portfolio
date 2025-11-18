@@ -117,7 +117,8 @@ export function PageTransitionOverlay({
             damping: 25,
             stiffness: 200,
           }}
-          className={`${className} flex-center fixed inset-0 z-100 h-screen w-screen justify-center gap-2 overflow-hidden bg-neutral-900 text-4xl text-slate-100 select-none`}>
+          className={`${className} flex-center fixed inset-0 z-100 h-screen w-screen justify-center gap-2 overflow-hidden bg-neutral-900 text-4xl text-slate-100 select-none`}
+        >
           <span className={`${iconsClassName} flex gap-1`}>{icons}</span>
           <div>
             <p className="font-bold uppercase">{text}</p>

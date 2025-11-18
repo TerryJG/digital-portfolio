@@ -16,7 +16,8 @@ export function NavBar({ title, icons = [], borderColor = "#f59e0b", textColor =
       style={{
         borderBottomColor: borderColor,
         color: textColor,
-      }}>
+      }}
+    >
       <h1 className="flex-center text-3xl font-bold uppercase md:text-4xl">
         {icons.length > 0 && (
           <span className="flex gap-1 text-2xl md:text-xl">

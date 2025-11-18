@@ -16,7 +16,7 @@ export default function ProjectsPage() {
     setActiveCategory("*");
     setActiveItem(null);
     setActiveCategoryData(null);
-    
+
     transition.hide();
   }, [setActiveCategory, setActiveItem, setActiveCategoryData, transition]);
 

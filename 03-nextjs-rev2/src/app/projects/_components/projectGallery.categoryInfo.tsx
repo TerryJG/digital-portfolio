@@ -13,7 +13,8 @@ export function CategoryInfo({ category }: { category: CategoryTypes | null }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.3 }}
-          className="w-full mb-8">
+          className="mb-8 w-full"
+        >
           <div className="flex flex-col items-center gap-4 text-center">
             <Image
               draggable={false}
@@ -25,7 +26,7 @@ export function CategoryInfo({ category }: { category: CategoryTypes | null }) {
               height={96}
             />
             <div className="max-w-2xl">
-              <p className="text-sm text-neutral-600 leading-relaxed tracking-wide">{category.description}</p>
+              <p className="text-sm leading-relaxed tracking-wide text-neutral-600">{category.description}</p>
             </div>
           </div>
         </motion.div>

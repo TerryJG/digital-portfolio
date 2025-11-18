@@ -8,7 +8,7 @@ export default function ProjectsLayout({ children }: { children: React.ReactNode
   const activeCategoryData = useAtomValue(activeCategoryDataAtom);
 
   return (
-    <section className="flex h-screen w-screen flex-col overflow-hidden relative">
+    <section className="relative flex h-screen w-screen flex-col overflow-hidden">
       <BackgroundGradient accentColor={activeCategoryData?.accentColor} />
       <ProjectGalleryNavBar />
       {children}

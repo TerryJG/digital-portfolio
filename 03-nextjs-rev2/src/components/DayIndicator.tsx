@@ -1,10 +1,10 @@
-"use client"
+"use client";
 import { FaCross } from "react-icons/fa6";
 import { useTime } from "@/hooks/useTime";
 
 export function DayIndicator() {
   const { time } = useTime();
-  
+
   if (time.day() !== 6) {
     return null; // If it's not Saturday, do not show this component
   }

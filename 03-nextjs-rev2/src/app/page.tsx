@@ -83,7 +83,8 @@ const NavButtons = () => {
               </>,
               "bg-amber-400"
             );
-          }}>
+          }}
+        >
           <NavButton color="amber">Browse Projects</NavButton>
         </Link>
         {/* <Link
@@ -182,13 +183,13 @@ export default function LandingPage() {
       {/* Video player */}
       <VideoPlayer className="opacity-10" />
 
-      <aside id="landing-page--utils" className="flex flex-wrap items-center gap-2 text-xs text-neutral-400 relative z-10">
+      <aside id="landing-page--utils" className="relative z-10 flex flex-wrap items-center gap-2 text-xs text-neutral-400">
         <DayIndicator />
         <Clock />
         <Location />
         <Weather />
       </aside>
-      <section id="landing-page--content-container" className="w-full max-w-md rounded-2xl bg-neutral-900/50 p-6 shadow-2xl backdrop-blur-lg md:max-w-[70%] md:p-8 relative z-10">
+      <section id="landing-page--content-container" className="relative z-10 w-full max-w-md rounded-2xl bg-neutral-900/50 p-6 shadow-2xl backdrop-blur-lg md:max-w-[70%] md:p-8">
         <ProfileImage />
         <NameAddress />
         <SkillsOverview />

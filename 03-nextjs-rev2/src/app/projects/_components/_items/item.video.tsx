@@ -85,9 +85,10 @@ export function VideoItem({ item, itemId, isVisible, dimensions, isVideoHovered,
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.95, opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="max-h-full max-w-full flex items-center justify-center"
-          onClick={(e) => e.stopPropagation()}>
-          <img src={item.imgSrc} alt={item.imgSrcAlt || item.title} className="max-h-[80vh] max-w-full object-contain rounded-lg shadow-2xl" />
+          className="flex max-h-full max-w-full items-center justify-center"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <img src={item.imgSrc} alt={item.imgSrcAlt || item.title} className="max-h-[80vh] max-w-full rounded-lg object-contain shadow-2xl" />
         </motion.div>
       );
     }
@@ -101,12 +102,13 @@ export function VideoItem({ item, itemId, isVisible, dimensions, isVideoHovered,
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.95, opacity: 0 }}
         transition={{ duration: 0.3 }}
-        className="w-full h-full flex items-center justify-center"
-        onClick={(e) => e.stopPropagation()}>
+        className="flex h-full w-full items-center justify-center"
+        onClick={(e) => e.stopPropagation()}
+      >
         {isYouTube ? (
           <iframe
             src={embedUrl}
-            className="w-full h-full rounded-lg shadow-2xl"
+            className="h-full w-full rounded-lg shadow-2xl"
             title={item.title}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
@@ -130,7 +132,8 @@ export function VideoItem({ item, itemId, isVisible, dimensions, isVideoHovered,
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       data-category={item.category}
-      data-content-type="video">
+      data-content-type="video"
+    >
       <img id={itemId} className="hidden" src={item.imgSrc} alt={item.imgSrcAlt || item.title} onLoad={(e) => onImageLoad(itemId, e.target as HTMLImageElement)} />
 
       <AnimatePresence>
@@ -141,7 +144,8 @@ export function VideoItem({ item, itemId, isVisible, dimensions, isVideoHovered,
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5 }}
-            className="absolute inset-0 aspect-video h-full w-full">
+            className="absolute inset-0 aspect-video h-full w-full"
+          >
             <Skeleton className="h-full w-full" />
           </motion.div>
         )}
@@ -179,7 +183,8 @@ export function VideoItem({ item, itemId, isVisible, dimensions, isVideoHovered,
           initial={{ opacity: 0 }}
           animate={{ opacity: isVisible ? 1 : 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="top-row flex items-center gap-1 self-end rounded-bl-lg bg-neutral-800/80 p-2 text-white">
+          className="top-row flex items-center gap-1 self-end rounded-bl-lg bg-neutral-800/80 p-2 text-white"
+        >
           <span className="project-item-contentType flex">
             <FaPlay className="size-4" />
           </span>

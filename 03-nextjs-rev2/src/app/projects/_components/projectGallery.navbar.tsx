@@ -51,15 +51,17 @@ export function ProjectGalleryNavBar() {
       title="Projects"
       icons={[<FaImage key="image" />, <FaPlay key="play" />, <FaCode key="code" />]}
       borderColor={activeCategoryAccentColor}
-      textColor={activeCategoryTextColor}>
+      textColor={activeCategoryTextColor}
+    >
       {/* Content Type Buttons */}
       <div className="flex w-full flex-wrap justify-center gap-2">
         {contentTypeButtons.map((btn) => (
           <Button
             key={btn.slug}
-            className="flex-1 min-w-fit active:bg-neutral-100!"
+            className="min-w-fit flex-1 active:bg-neutral-100!"
             variant={activeCategory === btn.slug ? "default" : "outline"}
-            onClick={() => handleCategoryChange(btn.slug)}>
+            onClick={() => handleCategoryChange(btn.slug)}
+          >
             {btn.icon}
             {btn.label}
           </Button>

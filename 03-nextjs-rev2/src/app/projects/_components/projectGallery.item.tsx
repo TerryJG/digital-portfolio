@@ -17,21 +17,13 @@ type ProjectGalleryItemProps = {
   shouldAutoOpen?: boolean;
 };
 
-export function ProjectGalleryItem({ 
-  item, 
-  itemId, 
-  isVisible, 
-  dimensions, 
-  onImageLoad, 
-  index,
-  shouldAutoOpen = false 
-}: ProjectGalleryItemProps) {
+export function ProjectGalleryItem({ item, itemId, isVisible, dimensions, onImageLoad, index, shouldAutoOpen = false }: ProjectGalleryItemProps) {
   const activeCategory = useAtomValue(activeCategoryAtom);
   const [isVideoHovered, setIsVideoHovered] = useState(false);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
 
   // Whenever the user uses a direct link to a url slug item
-  // (/projects/portfolio/programming--digital-portfolio-html), auto open the itemPreview 
+  // (/projects/portfolio/programming--digital-portfolio-html), auto open the itemPreview
   useEffect(() => {
     if (shouldAutoOpen && !isPreviewOpen) {
       const timer = setTimeout(() => {
@@ -43,18 +35,18 @@ export function ProjectGalleryItem({
 
   const handleItemClick = (e: React.MouseEvent) => {
     e.preventDefault();
-    
+
     // Update url without triggering next's rerendering
     const category = activeCategory === "*" ? item.category : activeCategory;
     const newUrl = `/projects/${category}/${item.dataFancybox}`;
     window.history.pushState({}, "", newUrl);
-    
+
     setIsPreviewOpen(true);
   };
 
   const handlePreviewClose = () => {
     setIsPreviewOpen(false);
-    
+
     // Reset url to category view without triggering next's rerendering
     const category = activeCategory === "*" ? item.category : activeCategory;
     const resetUrl = activeCategory === "*" ? "/projects" : `/projects/${category}`;

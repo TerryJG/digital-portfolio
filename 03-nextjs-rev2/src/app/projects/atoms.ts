@@ -1,5 +1,5 @@
-import { atom } from 'jotai';
-import { CategoryTypes } from '@/types';
+import { atom } from "jotai";
+import { CategoryTypes } from "@/types";
 
 export const activeCategoryAtom = atom<string>("*");
 export const activeItemAtom = atom<string | null>(null);

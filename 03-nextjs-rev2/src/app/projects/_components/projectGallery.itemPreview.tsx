@@ -34,7 +34,6 @@ export function ItemPreview({ item, isOpen, onClose }: { item: ProjectItem | nul
     };
   }, [isOpen, isFullscreen, onClose, isMobileDevice]);
 
-  
   useEffect(() => {
     if (!isOpen) {
       setIsFullscreen(false); // Reset fullscreen when preview closes
@@ -44,7 +43,7 @@ export function ItemPreview({ item, isOpen, onClose }: { item: ProjectItem | nul
   const handleOverlayClick = () => {
     if (!isProgrammingWeb && !isFullscreen) onClose();
   };
-  
+
   if (!item) return null;
 
   return (
@@ -68,8 +67,9 @@ export function ItemPreview({ item, isOpen, onClose }: { item: ProjectItem | nul
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.3 }}
-                className="fixed inset-0 z-30 flex items-center w-[70%] justify-start pointer-events-auto">
-                <div className="p-10 w-full h-full flex items-center justify-center" onClick={handleOverlayClick}>
+                className="pointer-events-auto fixed inset-0 z-30 flex w-[70%] items-center justify-start"
+              >
+                <div className="flex h-full w-full items-center justify-center p-10" onClick={handleOverlayClick}>
                   {item.contentType === "video" && (
                     <VideoItem
                       item={item}
@@ -96,8 +96,9 @@ export function ItemPreview({ item, isOpen, onClose }: { item: ProjectItem | nul
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.3 }}
-                className="fixed top-0 left-0 right-0 z-30 flex items-center justify-center h-[70%] pointer-events-auto">
-                <div className="p-4 w-full h-full flex items-center justify-center overflow-hidden" onClick={handleOverlayClick}>
+                className="pointer-events-auto fixed top-0 right-0 left-0 z-30 flex h-[70%] items-center justify-center"
+              >
+                <div className="flex h-full w-full items-center justify-center overflow-hidden p-4" onClick={handleOverlayClick}>
                   {item.contentType === "video" && (
                     <VideoItem
                       item={item}
@@ -119,13 +120,12 @@ export function ItemPreview({ item, isOpen, onClose }: { item: ProjectItem | nul
 
             {/* Fullscreen iframe overlay for mobile view */}
             {isMobileDevice && isFullscreen && isProgrammingWeb && "href" in item && item.href && (
-              <motion.div initial={{ opacity: 1 }} animate={{ opacity: 1 }} className="fixed inset-0 z-50 bg-black flex flex-col" onClick={(e) => e.stopPropagation()}>
-                
+              <motion.div initial={{ opacity: 1 }} animate={{ opacity: 1 }} className="fixed inset-0 z-50 flex flex-col bg-black" onClick={(e) => e.stopPropagation()}>
                 {/* Close button bar */}
-                <div className="shrink-0 p-2 bg-neutral-900 border-b border-neutral-800 flex items-center justify-between">
-                  <div className="text-white flex-1 flex flex-col">
-                    <h3 className="text-sm font-medium truncate ">{item.title}</h3>
-                    <a href={item.href} target="_blank" className="text-xs truncate link-underline">
+                <div className="flex shrink-0 items-center justify-between border-b border-neutral-800 bg-neutral-900 p-2">
+                  <div className="flex flex-1 flex-col text-white">
+                    <h3 className="truncate text-sm font-medium">{item.title}</h3>
+                    <a href={item.href} target="_blank" className="link-underline truncate text-xs">
                       {item.href}
                     </a>
                   </div>
@@ -134,14 +134,15 @@ export function ItemPreview({ item, isOpen, onClose }: { item: ProjectItem | nul
                       setIsFullscreen(false);
                     }}
                     variant="outline"
-                    className="ml-2 hover:bg-red-500 text-red-400 hover:text-red-300 border-red-400/30 flex items-center gap-2">
+                    className="ml-2 flex items-center gap-2 border-red-400/30 text-red-400 hover:bg-red-500 hover:text-red-300"
+                  >
                     <FaXmark className="size-4" />
                     Exit
                   </Button>
                 </div>
-                
+
                 {/* Fullscreen iframe */}
-                <div className="flex-1 w-full bg-white">
+                <div className="w-full flex-1 bg-white">
                   <iframe src={item.href} className="h-full w-full" title={item.title} sandbox="allow-scripts allow-same-origin allow-forms" />
                 </div>
               </motion.div>
@@ -149,7 +150,7 @@ export function ItemPreview({ item, isOpen, onClose }: { item: ProjectItem | nul
           </>
         )}
       </AnimatePresence>
-      
+
       {/* Drawer */}
       {!isFullscreen && (
         <PreviewDrawer

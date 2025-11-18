@@ -33,8 +33,9 @@ export function ImageItem({ item, itemId, isVisible, dimensions, onImageLoad, in
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.95, opacity: 0 }}
         transition={{ duration: 0.3 }}
-        className="w-full h-full flex items-center justify-center">
-        <img src={item.imgSrc} alt={item.imgSrcAlt || item.title} className="max-h-full max-w-full object-contain rounded-lg shadow-2xl" />
+        className="flex h-full w-full items-center justify-center"
+      >
+        <img src={item.imgSrc} alt={item.imgSrcAlt || item.title} className="max-h-full max-w-full rounded-lg object-contain shadow-2xl" />
       </motion.div>
     );
   }
@@ -49,7 +50,8 @@ export function ImageItem({ item, itemId, isVisible, dimensions, onImageLoad, in
       className="project-item image-item relative mb-4 cursor-pointer break-inside-avoid overflow-hidden rounded-lg"
       style={{ aspectRatio: dimensions ? `${dimensions.width}/${dimensions.height}` : "auto" }}
       data-category={item.category}
-      data-content-type="image">
+      data-content-type="image"
+    >
       <img id={itemId} className="hidden" src={item.imgSrc} alt={item.imgSrcAlt || item.title} onLoad={(e) => onImageLoad(itemId, e.target as HTMLImageElement)} />
 
       <AnimatePresence>
@@ -60,7 +62,8 @@ export function ImageItem({ item, itemId, isVisible, dimensions, onImageLoad, in
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5 }}
-            className="absolute inset-0 h-full w-full">
+            className="absolute inset-0 h-full w-full"
+          >
             <Skeleton className="h-full w-full" />
           </motion.div>
         )}
@@ -83,7 +86,8 @@ export function ImageItem({ item, itemId, isVisible, dimensions, onImageLoad, in
           initial={{ opacity: 0 }}
           animate={{ opacity: isVisible ? 1 : 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="top-row flex items-center gap-1 self-end rounded-bl-lg bg-neutral-800/80 p-2 text-white">
+          className="top-row flex items-center gap-1 self-end rounded-bl-lg bg-neutral-800/80 p-2 text-white"
+        >
           <span className="project-item-contentType flex">
             <FaImage className="size-4" />
           </span>

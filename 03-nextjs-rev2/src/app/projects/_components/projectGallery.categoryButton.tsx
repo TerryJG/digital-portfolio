@@ -17,7 +17,8 @@ export function CategoryButton({ category, isActive, onClick }: { category: Cate
         borderColor: category.accentColor,
         color: isActive ? "#ffffff" : category.primaryColor,
         backgroundColor: isActive ? category.accentColor : isHovered ? category.accentColor : undefined,
-      }}>
+      }}
+    >
       {category.abbreviatedTitle}
     </Button>
   );
@@ -44,7 +45,7 @@ export function CategoryMenu({
           Categories
         </Button>
       </DialogTrigger>
-      <DialogContent className="bg-neutral-900 text-white max-w-[90vw] max-h-[70vh] overflow-y-auto">
+      <DialogContent className="max-h-[70vh] max-w-[90vw] overflow-y-auto bg-neutral-900 text-white">
         <DialogHeader>
           <DialogTitle>Select Category</DialogTitle>
         </DialogHeader>
