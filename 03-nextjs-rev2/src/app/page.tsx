@@ -5,7 +5,7 @@ import profileImage from "../assets/images/profile-img.webp";
 import { Icon } from "@/components/ui/Icon";
 import { NavButton } from "@/components/ui/NavButton";
 import { DayIndicator, Clock, Location, Weather, VideoPlayer } from "@/components";
-import { externalLinks } from "@/constants/AppInfo";
+import { externalLinks } from "@/constants/externalLinks";
 import { usePageTransition } from "@/hooks/usePageTransition";
 import { FaCode, FaFile, FaImage, FaPlay } from "react-icons/fa6";
 
@@ -114,16 +114,60 @@ const NavButtons = () => {
 const ExternalLinks = () => (
   <section id="external-links" className="border-t border-neutral-700 pt-3 md:pt-4">
     <div className="flex justify-center gap-4 md:gap-6">
-      <Link href={externalLinks.github} target="_blank" className="text-xs text-neutral-400 transition-all duration-200 hover:text-slate-300 md:text-sm">
+      <Link
+        href={externalLinks.github.url}
+        target="_blank"
+        className="text-xs text-neutral-400 transition-colors duration-200 md:text-sm"
+        style={
+          {
+            "--hover-color": externalLinks.github.color.oklchColor,
+          } as React.CSSProperties
+        }
+        onMouseEnter={(e) => (e.currentTarget.style.color = externalLinks.github.color.oklchColor)}
+        onMouseLeave={(e) => (e.currentTarget.style.color = "")}
+      >
         GitHub
       </Link>
-      <Link href={externalLinks.codepen} target="_blank" className="text-xs text-neutral-400 transition-all duration-200 hover:text-gray-200 md:text-sm">
+      <Link
+        href={externalLinks.codepen.url}
+        target="_blank"
+        className="text-xs text-neutral-400 transition-colors duration-200 md:text-sm"
+        style={
+          {
+            "--hover-color": externalLinks.codepen.color.oklchColor,
+          } as React.CSSProperties
+        }
+        onMouseEnter={(e) => (e.currentTarget.style.color = externalLinks.codepen.color.oklchColor)}
+        onMouseLeave={(e) => (e.currentTarget.style.color = "")}
+      >
         Codepen
       </Link>
-      <Link href={externalLinks.youtube} target="_blank" className="text-xs text-neutral-400 transition-all duration-200 hover:text-red-400 md:text-sm">
+      <Link
+        href={externalLinks.youtube.url}
+        target="_blank"
+        className="text-xs text-neutral-400 transition-colors duration-200 md:text-sm"
+        style={
+          {
+            "--hover-color": externalLinks.youtube.color.oklchColor,
+          } as React.CSSProperties
+        }
+        onMouseEnter={(e) => (e.currentTarget.style.color = externalLinks.youtube.color.oklchColor)}
+        onMouseLeave={(e) => (e.currentTarget.style.color = "")}
+      >
         YouTube
       </Link>
-      <Link href={externalLinks.instagram} target="_blank" className="text-xs text-neutral-400 transition-all duration-200 hover:text-fuchsia-400 md:text-sm">
+      <Link
+        href={externalLinks.instagram.url}
+        target="_blank"
+        className="text-xs text-neutral-400 transition-colors duration-200 md:text-sm"
+        style={
+          {
+            "--hover-color": externalLinks.instagram.color.oklchColor,
+          } as React.CSSProperties
+        }
+        onMouseEnter={(e) => (e.currentTarget.style.color = externalLinks.instagram.color.oklchColor)}
+        onMouseLeave={(e) => (e.currentTarget.style.color = "")}
+      >
         Instagram
       </Link>
     </div>

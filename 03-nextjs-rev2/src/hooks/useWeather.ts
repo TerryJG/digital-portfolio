@@ -25,8 +25,13 @@ export function useWeather() {
   useEffect(() => {
     const fetchWeather = async () => {
       try {
-        const response = await fetch(`http://api.weatherapi.com/v1/current.json?key=${process.env.NEXT_PUBLIC_WEATHER_API_KEY}&q=Nassau,Bahamas`);
+        const response = await fetch("/api/weather");
         const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || "Failed to fetch weather");
+        }
+
         setWeather(data);
         setLoading(false);
       } catch (err) {

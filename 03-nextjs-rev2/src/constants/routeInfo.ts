@@ -28,10 +28,3 @@ export const RouteInfo = {
     oklchColor: "oklch(0.6959 0.1491 162.48)",
   },
 };
-
-export const externalLinks = {
-  github: "https://github.com/TerryJG",
-  codepen: "https://codepen.io/TerryJG",
-  youtube: "https://www.youtube.com/channel/UCVV652t2zYnQT_XH9IP5iuw",
-  instagram: "https://www.instagram.com/invsnmedia.bs/",
-};
