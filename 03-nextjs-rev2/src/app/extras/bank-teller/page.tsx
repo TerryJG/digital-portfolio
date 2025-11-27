@@ -1,9 +1,16 @@
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Terms and Conditions - Automated Mini Teller | Terrance Gibson",
+  description: "Terms and Conditions for the Automated Mini Teller program",
+};
+
 export default function Extras_AutomatedBankTellerTerms() {
   return (
     <main className="mx-auto h-full w-full overflow-x-hidden overflow-y-auto px-4 text-center">
       <header className="flex flex-col items-center uppercase">
         <p className="overflow-x-auto whitespace-nowrap">=====================================================================================</p>
-        <h1>Terms and Conditions | Automated Bank Teller</h1>
+        <h1>Terms and Conditions | Automated Mini Teller</h1>
         <p className="overflow-x-auto whitespace-nowrap">=====================================================================================</p>
       </header>
 

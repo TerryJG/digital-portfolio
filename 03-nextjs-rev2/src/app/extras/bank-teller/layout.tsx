@@ -1,4 +1,3 @@
-"use client";
 import styles from "./layout.module.css";
 
 export default function AutomatedBankTellerTermsLayout({ children }: { children: React.ReactNode }) {
