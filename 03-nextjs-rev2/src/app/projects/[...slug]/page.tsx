@@ -48,9 +48,9 @@ export default function ProjectsSlugPage({ params }: { params: Promise<{ slug?: 
     if (previousCategory !== currentCategory) {
       const categoryLabels: { [key: string]: string } = {
         "*": "All",
-        "video": "Video Editing items...",
-        "image": "Graphic Design items...",
-        "programming": "Programming items...",
+        video: "Video Editing items...",
+        image: "Graphic Design items...",
+        programming: "Programming items...",
       };
 
       const categoryLabel = categoryLabels[category] || categoryData?.title || category;

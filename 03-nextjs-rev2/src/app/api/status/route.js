@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+import { NextResponse } from "next/server";
 
 const formatTime = (seconds) => {
   const hrs = Math.floor(seconds / 3600);

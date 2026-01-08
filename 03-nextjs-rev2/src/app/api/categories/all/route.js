@@ -1,6 +1,6 @@
-import { NextResponse } from 'next/server';
-import connectDB from '../../lib/connectDB';
-import Category from '../../lib/models/categorySchema';
+import { NextResponse } from "next/server";
+import connectDB from "../../lib/connectDB";
+import Category from "../../lib/models/categorySchema";
 
 /**
  * @route GET /api/categories/all
@@ -16,10 +16,13 @@ export async function GET() {
       categoryData: categoryItems,
     });
   } catch (error) {
-    return NextResponse.json({
-      isStatusOK: false,
-      error: "Server error",
-      message: error.message,
-    }, { status: 500 });
+    return NextResponse.json(
+      {
+        isStatusOK: false,
+        error: "Server error",
+        message: error.message,
+      },
+      { status: 500 }
+    );
   }
 }

@@ -1,6 +1,6 @@
-import { NextResponse } from 'next/server';
-import connectDB from '../lib/connectDB';
-import ProgrammingDB from '../lib/models/programmingSchema';
+import { NextResponse } from "next/server";
+import connectDB from "../lib/connectDB";
+import ProgrammingDB from "../lib/models/programmingSchema";
 
 /**
  * @route /api/programming
@@ -16,10 +16,13 @@ export async function GET() {
       contentData: programmingItems,
     });
   } catch (error) {
-    return NextResponse.json({
-      isStatusOK: false,
-      error: "Server error",
-      message: error.message,
-    }, { status: 500 });
+    return NextResponse.json(
+      {
+        isStatusOK: false,
+        error: "Server error",
+        message: error.message,
+      },
+      { status: 500 }
+    );
   }
 }

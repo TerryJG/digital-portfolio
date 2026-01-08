@@ -87,26 +87,12 @@ const NavButtons = () => {
         >
           <NavButton color="amber">Browse Projects</NavButton>
         </Link>
-        {/* <Link
-          href="/resume"
-          onClick={() => {
-            pageTransition.show(
-              "Resume",
-              <>
-                <FaFile />
-              </>,
-              "bg-sky-400"
-            );
-          }}>
+        <Link target="_blank" href="https://tjg-portfolio-db.vercel.app/portfolio/T.%20Gibson%20Resume.pdf">
           <NavButton color="sky">View Resume</NavButton>
         </Link>
-        <Link
-          href="/contact"
-          onClick={() => {
-            pageTransition.show("Contact", undefined, "bg-emerald-400");
-          }}>
+        <Link target="_blank" href="mailto:gibson.terrance.bs@gmail.com">
           <NavButton color="emerald">Contact</NavButton>
-        </Link> */}
+        </Link>
       </div>
     </section>
   );

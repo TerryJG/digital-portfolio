@@ -1,9 +1,9 @@
-import { NextResponse } from 'next/server';
-import mongoose from 'mongoose';
-import connectDB from '../../lib/connectDB';
-import ImageDB from '../../lib/models/imageSchema';
-import VideoDB from '../../lib/models/videoSchema';
-import ProgrammingDB from '../../lib/models/programmingSchema';
+import { NextResponse } from "next/server";
+import mongoose from "mongoose";
+import connectDB from "../../lib/connectDB";
+import ImageDB from "../../lib/models/imageSchema";
+import VideoDB from "../../lib/models/videoSchema";
+import ProgrammingDB from "../../lib/models/programmingSchema";
 
 /**
  * @route GET /api/item/:id
@@ -25,11 +25,7 @@ export async function GET(request, { params }) {
 
     if (isObjectId) {
       // Search by _id across all collections
-      const [imageResult, videoResult, programmingResult] = await Promise.all([
-        ImageDB.findById(id),
-        VideoDB.findById(id),
-        ProgrammingDB.findById(id)
-      ]);
+      const [imageResult, videoResult, programmingResult] = await Promise.all([ImageDB.findById(id), VideoDB.findById(id), ProgrammingDB.findById(id)]);
 
       item = imageResult || videoResult || programmingResult;
     } else {
@@ -37,18 +33,21 @@ export async function GET(request, { params }) {
       const [imageResult, videoResult, programmingResult] = await Promise.all([
         ImageDB.findOne({ dataFancybox: id }),
         VideoDB.findOne({ dataFancybox: id }),
-        ProgrammingDB.findOne({ dataFancybox: id })
+        ProgrammingDB.findOne({ dataFancybox: id }),
       ]);
 
       item = imageResult || videoResult || programmingResult;
     }
 
     if (!item) {
-      return NextResponse.json({
-        isStatusOK: false,
-        error: "Not Found",
-        message: `Item not found with ${isObjectId ? 'ID' : 'dataFancybox'}: ${id}`,
-      }, { status: 404 });
+      return NextResponse.json(
+        {
+          isStatusOK: false,
+          error: "Not Found",
+          message: `Item not found with ${isObjectId ? "ID" : "dataFancybox"}: ${id}`,
+        },
+        { status: 404 }
+      );
     }
 
     return NextResponse.json({
@@ -56,10 +55,13 @@ export async function GET(request, { params }) {
       contentData: item,
     });
   } catch (error) {
-    return NextResponse.json({
-      isStatusOK: false,
-      error: "Server error",
-      message: error.message,
-    }, { status: 500 });
+    return NextResponse.json(
+      {
+        isStatusOK: false,
+        error: "Server error",
+        message: error.message,
+      },
+      { status: 500 }
+    );
   }
 }

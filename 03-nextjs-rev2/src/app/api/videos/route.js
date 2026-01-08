@@ -1,6 +1,6 @@
-import { NextResponse } from 'next/server';
-import connectDB from '../lib/connectDB';
-import VideoDB from '../lib/models/videoSchema';
+import { NextResponse } from "next/server";
+import connectDB from "../lib/connectDB";
+import VideoDB from "../lib/models/videoSchema";
 
 /**
  * @route /api/videos
@@ -16,10 +16,13 @@ export async function GET() {
       contentData: videoItems,
     });
   } catch (error) {
-    return NextResponse.json({
-      isStatusOK: false,
-      error: "Server error",
-      message: error.message,
-    }, { status: 500 });
+    return NextResponse.json(
+      {
+        isStatusOK: false,
+        error: "Server error",
+        message: error.message,
+      },
+      { status: 500 }
+    );
   }
 }

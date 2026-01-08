@@ -7,9 +7,12 @@ const TimeBasedGreeting = () => {
   const hour = time.hour();
 
   let greeting = "Good day";
-  if (hour >= 5 && hour < 12) greeting = "Good Morning"; // 5am to 11:59am
-  else if (hour >= 12 && hour < 17) greeting = "Good Afternoon"; // 12pm to 4:59pm
-  else if (hour >= 17 && hour < 23) greeting = "Good Evening"; // 5pm to 10:59pm
+  if (hour >= 5 && hour < 12)
+    greeting = "Good Morning"; // 5am to 11:59am
+  else if (hour >= 12 && hour < 17)
+    greeting = "Good Afternoon"; // 12pm to 4:59pm
+  else if (hour >= 17 && hour < 23)
+    greeting = "Good Evening"; // 5pm to 10:59pm
   else greeting = "Good night";
   return <>{greeting}! </>;
 };

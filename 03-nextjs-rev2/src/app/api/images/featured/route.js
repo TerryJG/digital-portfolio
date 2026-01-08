@@ -1,6 +1,6 @@
-import { NextResponse } from 'next/server';
-import connectDB from '../../lib/models/imageSchema';
-import ImageDB from '../../lib/connectDB';
+import { NextResponse } from "next/server";
+import connectDB from "../../lib/models/imageSchema";
+import ImageDB from "../../lib/connectDB";
 
 /**
  * @route GET /api/image/featured
@@ -16,10 +16,13 @@ export async function GET() {
       contentData: imageItems,
     });
   } catch (error) {
-    return NextResponse.json({
-      isStatusOK: false,
-      error: "Server error",
-      message: error.message,
-    }, { status: 500 });
+    return NextResponse.json(
+      {
+        isStatusOK: false,
+        error: "Server error",
+        message: error.message,
+      },
+      { status: 500 }
+    );
   }
 }
