@@ -4,7 +4,6 @@ import { Provider } from "jotai";
 import faviconLight from "./favicon-light.webp";
 import faviconDark from "./favicon-dark.webp";
 import Loader from "@/components/ui/Loader";
-import { PageTransitionOverlay } from "@/components/PageTransitionOverlay";
 import "./globals.css";
 
 const primaryFont = Inter({
@@ -50,7 +49,6 @@ export default function RootLayout({
       <body className={`${primaryFont.variable} ${dmSerifText.variable} bg-neutral-100 antialiased`}>
         <Provider>
           {children}
-          <PageTransitionOverlay />
           <Loader />
         </Provider>
       </body>
