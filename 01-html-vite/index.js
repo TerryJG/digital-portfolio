@@ -9,6 +9,7 @@ import imageRoutes from './api/routes/imageRoutes.js';
 import videoRoutes from './api/routes/videoRoutes.js';
 import webRoutes from './api/routes/webRoutes.js';
 import categoryInfoRoutes from "./api/routes/categoryInfoRoutes.js";
+import { useNewMediaHost } from './api/mediaHost.js';
 
 dotenv.config({ quiet: true });
 
@@ -24,6 +25,7 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, 'dist')));
 app.use(express.static(path.join(__dirname, 'public')));
 
+app.use('/portfolio', useNewMediaHost);
 app.use('/portfolio/categoryInfo', categoryInfoRoutes);
 app.use('/portfolio/images', imageRoutes);
 app.use('/portfolio/videos', videoRoutes);
