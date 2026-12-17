@@ -3,11 +3,11 @@ import path from 'path';
 
 export default defineConfig({
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       input: {
-        main: path.resolve(__dirname, 'index.html'),
-        projects: path.resolve(__dirname, 'projects.html'),
-        credits: path.resolve(__dirname, 'credits.html')
+        main: path.resolve(import.meta.dirname, 'index.html'),
+        projects: path.resolve(import.meta.dirname, 'projects.html'),
+        credits: path.resolve(import.meta.dirname, 'credits.html')
       }
     }
   },

@@ -10,7 +10,7 @@ import videoRoutes from './api/routes/videoRoutes.js';
 import webRoutes from './api/routes/webRoutes.js';
 import categoryInfoRoutes from "./api/routes/categoryInfoRoutes.js";
 
-dotenv.config();
+dotenv.config({ quiet: true });
 
 const app = express();
 const PORT = process.env.PORT || 3000;
