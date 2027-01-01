@@ -18,7 +18,7 @@ export const manualProjectEntries: ProjectItem[] = [
     description: "Codepen Projects",
     details: [""],
     href: "https://codepen.io/TerryJG",
-    imgSrc: "https://tjg-portfolio-db.vercel.app/miscellaneous/images/codepen-metaimg.webp",
+    imgSrc: "https://media.invisionedmedia.com/miscellaneous/images/codepen-metaimg.webp",
     imgSrcAlt: "Codepen Projects",
     fallbackImgSrc: "",
   },

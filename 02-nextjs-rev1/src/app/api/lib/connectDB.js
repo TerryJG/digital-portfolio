@@ -1,4 +1,7 @@
 import mongoose from "mongoose";
+import { useNewMediaHost } from "./mediaHost";
+
+mongoose.set("toJSON", { transform: useNewMediaHost }); // Swaps dead media links for the Firebase host
 
 let cached = global.mongoose;
 

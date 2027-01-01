@@ -73,7 +73,7 @@ const NavButtons = () => {
         <button onClick={() => navigateTo("projects")}>
           <NavButton color="amber">Browse Projects</NavButton>
         </button>
-        <Link target="_blank" href="https://tjg-portfolio-db.vercel.app/portfolio/T.%20Gibson%20Resume.pdf">
+        <Link target="_blank" href="https://media.invisionedmedia.com/portfolio/T.%20Gibson%20Resume.pdf">
           <NavButton color="sky">View Resume</NavButton>
         </Link>
         <Link target="_blank" href="mailto:gibson.terrance.bs@gmail.com">

@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'tjg-portfolio-db.vercel.app',
+        hostname: 'media.invisionedmedia.com',
         port: '',
         pathname: '/**',
       },
